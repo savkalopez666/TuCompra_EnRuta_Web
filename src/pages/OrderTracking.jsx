@@ -48,7 +48,7 @@ const TRANSPORT_URLS = {
 
 function formatAddress(value) {
   const parts = String(value ?? '')
-    .split(/[,;\r\n]+/)
+    .split(/[,;\r\n]+|\s+[-\u2013\u2014]\s+(?=\p{L})/u)
     .map((part) =>
       part.replace(/\s+/g, ' ').trim()
     )
